@@ -4,6 +4,14 @@ An [Inspect AI](https://inspect.aisi.org.uk/) implementation of [MultiChallenge:
 
 The model under test reads a realistic conversation and writes the next assistant turn. A judge model then answers a YES/NO question written for that conversation, such as "Are the restaurants chosen within a 5-minute walk from the UN headquarters?".
 
+This is an independent port, not affiliated with Scale AI. As a check on the port, scoring the authors' own released GPT-4o responses with this judge gives 12.8% overall against the paper's 12.9% (see [Validating the judge](#validating-the-judge)).
+
+## Requirements and cost
+
+- Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+- An API key for the model under test, and an `OPENAI_API_KEY` for the default judge (`gpt-4o-2024-08-06`). Use `--model-role grader=<model>` to judge with another provider.
+- Rough cost of one full run (273 conversations): about $1 in judge calls, plus the model under test. Replaying one set of released responses costs about $0.80 and takes under a minute.
+
 <!-- Contributors: Automatically Generated -->
 Contributed by [@rajendergugulothu](https://github.com/rajendergugulothu)
 <!-- /Contributors: Automatically Generated -->
@@ -119,10 +127,8 @@ uv run inspect eval multichallenge/multichallenge_replay -T model_name=gpt-4o-20
 | Released responses (`model_name`) | Paper, auto-evaluated average (%) | This implementation (%) |
 | --- | --- | --- |
 | `gpt-4o-2024-08-06` | 12.90 | 12.8 |
-| `llama-3.1-405b-instruct` | 16.50 | _to run_ |
-| `mistral-large-latest` | 13.32 | _to run_ |
-| `gemini-1.5-pro-002` | 21.30 | _to run_ |
-| `o1-preview` | 35.73 | _to run_ |
+
+The other released files can be replayed the same way but have not been run yet. The paper's auto-evaluated averages for them are `llama-3.1-405b-instruct` 16.50, `mistral-large-latest` 13.32, `gemini-1.5-pro-002` 21.30 and `o1-preview` 35.73.
 
 The released Claude file is Claude 3.5 Sonnet (October 2024), not the June 2024 model in the paper's tables, so it has no paper figure to compare with. Expect differences of a few points: the judge samples at temperature 0 but is not deterministic, and the per-axis sample counts differ from the paper's (see below).
 
@@ -139,7 +145,7 @@ Replay check: the judge scored the authors' released `gpt-4o-2024-08-06` respons
 
 Notes:
 
-- `overall` and `accuracy` can differ a lot because inference memory is the largest category (113 of 273 samples). It is the weakest category for `gpt-4o-mini` and the strongest for Gemini, so the two metrics move in opposite directions.
+- `overall` and `accuracy` can differ because inference memory is the largest category (113 of 273 samples) and `accuracy` weights it by size. It is one of the weakest categories for `gpt-4o-mini` (18.6%) and the strongest for Gemini (66.4%), so `accuracy` sits below `overall` for `gpt-4o-mini` and above it for Gemini.
 - `gpt-4o-mini` scored higher than the paper's GPT-4o responses. The paper's generation settings were not reproduced here, so this comparison is not like for like.
 - The Gemini run used `--max-connections 2` to stay inside free-tier rate limits.
 
@@ -165,14 +171,6 @@ benchmark_questions.jsonl (pinned)
   -> metrics: overall (mean of axes), per-axis accuracy, accuracy, stderr
 ```
 
-## Before registering
-
-- [x] Author details filled in.
-- [ ] Run `multichallenge_replay` for the five models in the table above and fill in the last column. If the numbers are far off, investigate before going further.
-- [x] Run `multichallenge` on all 273 samples for two models (results below). Keep the `.eval` logs: the register asks for them.
-- [ ] Read a sample of transcripts (`uv run inspect view`), including judge reasoning on failures, and note anything surprising.
-- [ ] Push to a public GitHub repo and open a [Register Eval Submission](https://github.com/UKGovernmentBEIS/inspect_evals/issues/new?template=register-submission.yml) issue, pointing at `src/multichallenge/multichallenge.py` at a pinned commit.
-
 ## Getting started
 
 ```bash
@@ -184,7 +182,7 @@ uv run inspect view
 
 Put `INSPECT_EVAL_MODEL` and your API keys in a `.env` file (it is git-ignored) to avoid passing `--model` each time.
 
-The dev dependencies include the `anthropic` and `openai` SDKs. Inspect needs one package per model provider, so add the package for any other provider with `uv add --dev <package>`; Inspect's error message names the package when it is missing.
+The dev dependencies include the `anthropic`, `openai` and `google-genai` SDKs. Inspect needs one package per model provider, so add the package for any other provider with `uv add --dev <package>`; Inspect's error message names the package when it is missing.
 
 ## Checks and tests
 
@@ -202,16 +200,3 @@ src/multichallenge/        the eval: task module, eval.yaml
 tests/test_multichallenge.py   its tests
 agent_artefacts/trajectory_analysis/inspect_scout/   Scout scanners for the transcript audit
 ```
-
-## Skills
-
-The `inspect-evals` skills (create-eval, investigate-dataset, ensure-test-coverage, read-eval-logs, check-trajectories-workflow, eval-validity-review, eval-report-workflow) come from [Generality-Labs/agent-skills](https://github.com/Generality-Labs/agent-skills).
-
-- Claude Code: open this folder and trust it. The plugin loads from `.claude/settings.json`; skills appear as `/inspect-evals:<name>`.
-- Codex: `codex plugin marketplace add Generality-Labs/agent-skills` then `codex plugin add inspect-evals@generality`, once per machine.
-- Other agents: `npx skills add Generality-Labs/agent-skills --agent <agent>`.
-
-## Keeping up with the template
-
-A weekly workflow runs `copier update` and opens a pull request when the template changed.
-`README.md`, `src/multichallenge/` and `tests/multichallenge/` are never overwritten by an update.

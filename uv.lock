@@ -1900,7 +1900,6 @@ name = "multichallenge"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "google-genai" },
     { name = "inspect-ai" },
     { name = "inspect-evals-utils", extra = ["huggingface"] },
 ]
@@ -1909,6 +1908,7 @@ dependencies = [
 dev = [
     { name = "anthropic" },
     { name = "basedpyright" },
+    { name = "google-genai" },
     { name = "inspect-evals-lint" },
     { name = "inspect-scout" },
     { name = "openai" },
@@ -1923,7 +1923,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-genai", specifier = ">=3.10.0" },
     { name = "inspect-ai", specifier = ">=0.3.262" },
     { name = "inspect-evals-utils", extras = ["huggingface"], specifier = "==0.3.0" },
 ]
@@ -1932,6 +1931,7 @@ requires-dist = [
 dev = [
     { name = "anthropic", specifier = ">=2.0" },
     { name = "basedpyright", specifier = ">=1.40" },
+    { name = "google-genai", specifier = ">=3.10.0" },
     { name = "inspect-evals-lint", specifier = "==0.13.0" },
     { name = "inspect-scout", specifier = ">=0.6.2" },
     { name = "openai", specifier = ">=3.4" },
