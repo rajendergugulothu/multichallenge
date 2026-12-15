@@ -1,0 +1,16 @@
+# This file is auto-generated and updated by Copier; do not edit by hand.
+# Run `copier update` to pull in template changes.
+_commit: v2.0.0
+_src_path: /home/claude/src/tpl
+author_email: rajjrajender2112@gmail.com
+author_name: Rajender Naik Gugulothu
+eval_description: 'MultiChallenge: a realistic multi-turn conversation benchmark challenging
+    to frontier LLMs (Scale AI, 2025).'
+eval_name: multichallenge
+github_owner: rajendergugulothu
+github_username: rajendergugulothu
+include_examples: false
+layout: single-eval
+license: MIT
+python_version: '3.12'
+use_template_update: true

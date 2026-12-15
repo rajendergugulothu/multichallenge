@@ -1,0 +1,34 @@
+title: "MultiChallenge: A Realistic Multi-Turn Conversation Evaluation Benchmark Challenging to Frontier LLMs"
+description: |
+  Tests whether a model can respond well to the final user turn of a realistic
+  multi-turn conversation. The 273 conversations cover four failure modes:
+  instruction retention, inference memory of user details, reliable versioned
+  editing, and self-coherence. A GPT-4o judge answers a per-conversation YES/NO
+  rubric question about each response.
+arxiv: https://arxiv.org/abs/2501.17399v2
+group: Assistants
+contributors:
+  - rajendergugulothu
+version: "1-A"
+tasks:
+  - name: multichallenge
+    dataset_samples: 273
+  - name: multichallenge_replay
+    dataset_samples: 273
+    kind: maintenance
+    comment: Scores the authors' released model responses with this eval's judge, to compare against the paper's auto-evaluated results. It does not evaluate the model under test.
+tags:
+  - Multi-turn
+  - Instruction following
+  - LLM judge
+external_assets:
+  - type: direct_url
+    source: "https://raw.githubusercontent.com/ekwinox117/multi-challenge/5ccefcca6a39020d66c1383c4e6a809cb07afa33/data/benchmark_questions.jsonl"
+    fetch_method: other
+    state: pinned
+    comment: Pinned to a commit SHA; fetched via fsspec (load_json_dataset).
+  - type: direct_url
+    source: "https://raw.githubusercontent.com/ekwinox117/multi-challenge/5ccefcca6a39020d66c1383c4e6a809cb07afa33/data/final_model_responses/{file}.jsonl"
+    fetch_method: other
+    state: pinned
+    comment: The authors' released responses for 12 models, used only by multichallenge_replay.
