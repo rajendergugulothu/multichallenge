@@ -6,6 +6,12 @@ The model under test reads a realistic conversation and writes the next assistan
 
 This is an independent port, not affiliated with Scale AI. As a check on the port, scoring the authors' own released GPT-4o responses with this judge gives 12.8% overall against the paper's 12.9% (see [Validating the judge](#validating-the-judge)).
 
+## Version
+
+This port implements the benchmark as released with the paper in January 2025: the 273 conversations from the authors' repository at the pinned commit, scored by the paper's GPT-4o judge.
+
+Scale AI has since published an [update](https://labs.scale.com/blog/multichallenge-update) (March 2026). It upgrades the judge to Gemini 2.5 Pro, revises about 54 tasks to reduce ambiguity, and refreshes the leaderboard. A 266-example version is on [Hugging Face](https://huggingface.co/datasets/ScaleAI/MultiChallenge). This port does not use that data or judge yet, and I have not compared the Hugging Face data with the 273 conversations used here. Scores from this port are therefore not comparable with the current Scale leaderboard.
+
 ## Requirements and cost
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/).
